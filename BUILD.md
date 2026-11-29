@@ -59,8 +59,8 @@ imply that both versions are active library targets.
 The gfx source is maintained at `cocos-x/cocos/gfx/`, not as an external
 submodule. glslang and SPIRV-Cross remain in this repository as shader dependencies.
 
-Taskflow 3.3.0 headers supply `USE_JOB_SYSTEM_TASKFLOW`; bundled CUDA/SYCL headers
-do not imply that those GPU backends are enabled. The optional TBB CMake branch
+LuaSTG-x enables `USE_JOB_SYSTEM_TASKFLOW` for CPU jobs using the bundled
+Taskflow 4.1.0 headers. The optional TBB CMake branch
 references `external/tbb/`, which is not included in this checkout, so that branch
 cannot be selected with the bundled inventory alone.
 

@@ -220,7 +220,8 @@ components can carry additional notices in their source files.
 ## Taskflow
 
 - Upstream: [taskflow/taskflow](https://github.com/taskflow/taskflow).
-- Version: 3.3.0 (`TF_VERSION` in `taskflow/taskflow.hpp`).
+- Version: [4.1.0](https://github.com/taskflow/taskflow/releases/tag/v4.1.0) (`TF_VERSION` in `taskflow/taskflow.hpp`).
+- License: [MIT](taskflow/LICENSE).
 
 ## TinyXML-2
 
