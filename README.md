@@ -19,11 +19,11 @@ components can carry additional notices in their source files.
 - Version: 2.4.1 snapshot; the bundled `src/common/b2_settings.cpp` still reports `b2_version = {2, 4, 0}`.
 - License: MIT
 
-## Bullet
-- [![Upstream](https://img.shields.io/github/v/release/bulletphysics/bullet3?label=Upstream)](https://github.com/bulletphysics/bullet3)
-- Version: 3.24
-- License: zlib
-- Update method: Compare `axmol/thirdparty/bullet` with `bullet3/src`
+## PhysX-Cross
+
+- [PhysX-Cross](https://github.com/Xrysnow/PhysX-Cross) is bundled as a Git submodule.
+- The engine builds the CPU libraries and character controllers from this checkout.
+- [License](PhysX-Cross/LICENSE.md) and [third-party notices](PhysX-Cross/THIRD_PARTY_NOTICES.md)
 
 ## Chipmunk2D
 - [![Upstream](https://img.shields.io/github/v/tag/slembcke/Chipmunk2D?label=Upstream)](https://github.com/slembcke/Chipmunk2D)

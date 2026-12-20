@@ -7,11 +7,10 @@ set(CMAKE_OBJCXX_STANDARD 17)
 # directory-local so adding cocos-x never rewrites its parent's cache setting.
 set(BUILD_SHARED_LIBS OFF)
 
-option(BUILD_EXT_BOX2D "Build with internal Box2D support" ON)
+option(BUILD_EXT_BOX2D "Build with internal Box2D support" OFF)
 option(BUILD_EXT_CHIPMUNK "Build with internal chipmunk support" ON)
 option(BUILD_EXT_FREETYPE "Build with internal freetype support" ON)
 option(BUILD_EXT_RECAST "Build with internal recast support" ON)
-option(BUILD_EXT_BULLET "Build with internal bullet support" ON)
 option(BUILD_EXT_JPEG "Build with internal jpeg support" ON)
 option(BUILD_EXT_OPENSSL "Build with internal openssl support" ON)
 # option(BUILD_EXT_UV "Build with internal uv support" ON)
@@ -200,6 +199,11 @@ if(BUILD_EXT_CHIPMUNK)
     # !important no double precision
     target_compile_definitions(chipmunk PUBLIC CP_USE_CGTYPES=0)
     target_compile_definitions(chipmunk PUBLIC CP_USE_DOUBLES=0)
+    # cpBodyGetType relies on infinity to distinguish static and kinematic
+    # bodies. Chipmunk's Release -ffast-math can fold both comparisons away.
+    if(CMAKE_C_COMPILER_ID MATCHES "Clang|GNU" AND NOT MSVC)
+        target_compile_options(chipmunk PRIVATE "$<$<CONFIG:Release>:-fno-fast-math>")
+    endif()
 
     #~ include_directories("${CMAKE_CURRENT_SOURCE_DIR}/chipmunk/include")
     target_link_libraries(external chipmunk)
@@ -224,10 +228,6 @@ endif()
 
 if(BUILD_EXT_RECAST)
     add_and_configure(recast recast)
-endif()
-
-if(BUILD_EXT_BULLET)
-    add_and_configure(bullet bullet)
 endif()
 
 if(BUILD_EXT_JPEG)

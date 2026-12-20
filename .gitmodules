@@ -23,3 +23,6 @@
 [submodule "libzip"]
 	path = libzip
 	url = https://github.com/nih-at/libzip.git
+[submodule "PhysX-Cross"]
+	path = PhysX-Cross
+	url = https://github.com/Xrysnow/PhysX-Cross.git
